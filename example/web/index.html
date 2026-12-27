@@ -6,15 +6,20 @@
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flutter token refresh demo: flutter_secure_token_manager</title>
+  <title>Flutter Secure Token Manager: token refresh demo</title>
   <meta name="description" content="Demo of flutter_secure_token_manager: five requests with an expired JWT share one token refresh, with tokens in secure storage. Flutter package for dio, http or any client.">
+  <meta name="author" content="Dhiraj Sharma">
+  <meta name="theme-color" content="#3949ab">
   <link rel="canonical" href="https://sharmadhiraj.github.io/flutter_secure_token_manager/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Flutter token refresh demo: flutter_secure_token_manager">
+  <meta property="og:title" content="Flutter Secure Token Manager: token refresh demo">
   <meta property="og:description" content="Demo of flutter_secure_token_manager: five requests with an expired JWT share one token refresh, with tokens in secure storage. Flutter package for dio, http or any client.">
   <meta property="og:url" content="https://sharmadhiraj.github.io/flutter_secure_token_manager/">
-  <meta property="og:image" content="https://raw.githubusercontent.com/sharmadhiraj/flutter_secure_token_manager/main/screenshots/refresh_flow.png">
+  <meta property="og:image" content="https://sharmadhiraj.github.io/flutter_secure_token_manager/social_preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flutter Secure Token Manager: secure token storage and one refresh for every waiting request">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="application/ld+json">
@@ -33,11 +38,22 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Token Manager">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+  <style>
+    #intro { max-width: 34rem; margin: 20vh auto 0; padding: 0 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+  </style>
 </head>
 <body>
+  <main id="intro">
+    <h1>Flutter Secure Token Manager</h1>
+    <p>Flutter package that keeps access and refresh tokens in secure storage and refreshes an expired access token once for all waiting requests.</p>
+    <p><a href="https://pub.dev/packages/flutter_secure_token_manager">pub.dev</a> · <a href="https://github.com/sharmadhiraj/flutter_secure_token_manager">Source on GitHub</a></p>
+  </main>
+  <script>
+    addEventListener("flutter-first-frame", () => document.getElementById("intro").remove());
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

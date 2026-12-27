@@ -39,16 +39,27 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: _maxContentWidth),
-            child: ListView(
-              padding: const EdgeInsets.all(16),
-              children: [
-                _buildSession(),
-                const SizedBox(height: 16),
-                _buildActions(),
-                const SizedBox(height: 24),
-                ..._events.reversed.map(_buildEvent),
-                const SizedBox(height: 24),
-                const SourceCredit(),
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.all(16),
+                  sliver: SliverList.list(
+                    children: [
+                      _buildSession(),
+                      const SizedBox(height: 16),
+                      _buildActions(),
+                      const SizedBox(height: 24),
+                      ..._events.reversed.map(_buildEvent),
+                    ],
+                  ),
+                ),
+                const SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: SourceCredit(),
+                  ),
+                ),
               ],
             ),
           ),
