@@ -1,86 +1,73 @@
-# Flutter Secure Token Manager
+# flutter_secure_token_manager
 
-Securely store and auto-refresh access/refresh tokens in Flutter. Handles concurrent requests — only
-one refresh ever runs at a time.
+Flutter package that keeps access and refresh tokens in secure storage and refreshes an expired access token once, however many requests are waiting for it. Works with dio, http or any other client.
+
+[Live demo](https://sharmadhiraj.github.io/flutter_secure_token_manager/)
+
+![Five requests with an expired token share one refresh and all continue with the new token](https://raw.githubusercontent.com/sharmadhiraj/flutter_secure_token_manager/main/screenshots/refresh_flow.png)
+
+<img src="https://raw.githubusercontent.com/sharmadhiraj/flutter_secure_token_manager/main/screenshots/demo.gif" width="260" alt="Example app: five rejected requests, one token refresh, five successful responses">
 
 ## Install
-
-Run
 
 ```bash
 flutter pub add flutter_secure_token_manager
 ```
 
-Or, add to `pubspec.yaml`:
+Android needs API 24 or newer.
 
-```yaml
-dependencies:
-  flutter_secure_token_manager: ^latest_version
-```
+## Use
 
-## Setup
+```dart
+import 'package:flutter_secure_token_manager/flutter_secure_token_manager.dart';
 
-Configure once at app startup (e.g. in `main.dart`):
+final tokenManager = FlutterSecureTokenManager(); // always the same instance
 
-```
-// Required: called when access token is expired
-FlutterSecureTokenManager().onTokenExpired = (refreshToken) async {
-  return await MyApi.refreshToken(refreshToken); // return new Token
-};
+// Once, at app start
+tokenManager.onTokenExpired = (refreshToken) => myApi.refresh(refreshToken); // returns a Token
+tokenManager.onSessionExpired = () => openLoginScreen();
 
-// Optional: only needed if your tokens are not JWTs
-FlutterSecureTokenManager().isTokenExpired = (accessToken) async {
-  return myCustomExpiryCheck(accessToken);
-};
-```
-
-## Usage
-
-**After login:**
-
-```
-await FlutterSecureTokenManager().setToken(
-  token: Token(accessToken: '...', refreshToken: '...'),
+// After login
+await tokenManager.setToken(
+  token: Token(accessToken: accessToken, refreshToken: refreshToken),
 );
+
+// Before each request: refreshed first when it has expired
+final accessToken = await tokenManager.getAccessToken();
+
+// On logout
+await tokenManager.clearToken();
 ```
 
-**In API calls:**
+In `onTokenExpired`, throw `SessionExpiredException` when the server rejects the refresh token: the tokens are cleared and `onSessionExpired` is called. Any other error, such as no connection, keeps the tokens.
 
-```
-headers: {
-  'Authorization': 'Bearer ${await FlutterSecureTokenManager().getAccessToken()}',
-}
-```
-
-`getAccessToken()` refreshes automatically if expired. Safe to call concurrently.
-
-**On logout:**
-
-```
-await FlutterSecureTokenManager().clearToken();
-```
+Recipes that also retry after a 401: [dio](https://github.com/sharmadhiraj/flutter_secure_token_manager/blob/main/doc/dio.md), [http](https://github.com/sharmadhiraj/flutter_secure_token_manager/blob/main/doc/http.md).
 
 ## API
 
-| Method              | Description                                  |
-|---------------------|----------------------------------------------|
-| `setToken(token)`   | Store access + refresh tokens                |
-| `getAccessToken()`  | Get valid access token, refreshing if needed |
-| `getToken()`        | Get raw `Token`, or `null` if not set        |
-| `getRefreshToken()` | Get raw refresh token string                 |
-| `hasToken()`        | Check if tokens are stored                   |
-| `clearToken()`      | Delete stored tokens                         |
+| Member | What it does |
+|---|---|
+| `getAccessToken()` | Valid access token, refreshed first when expired |
+| `refreshAccessToken({rejectedToken})` | Refresh now, for example after a 401 |
+| `setToken({token})`, `clearToken()` | Store or delete the token pair |
+| `getToken()`, `getRefreshToken()`, `hasToken()` | Read what is stored |
+| `onTokenExpired` | Your refresh call, returns the new `Token` |
+| `onSessionExpired` | Called once the session has ended |
+| `refreshBeforeExpiry` | How early a JWT is refreshed, 30 seconds by default |
+| `isTokenExpired` | Your own expiry check, needed when tokens are not JWTs |
 
-## Error handling
+## Good to know
 
-`getAccessToken()` throws if:
+- `getAccessToken()` throws when no token is stored or the refresh fails.
+- On iOS the keychain outlives the app: tokens can still be there after a reinstall.
 
-- No token has been set → call `setToken` after login
-- Token is expired and `onTokenExpired` is not set
-- `onTokenExpired` callback throws (e.g. network error, 401)
+Upgrading from 1.x: see the [changelog](https://github.com/sharmadhiraj/flutter_secure_token_manager/blob/main/CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE)
 
 ---
 
-🚀 Actively seeking feedback and suggestions for further enhancements to make this plugin even more
-valuable! Share your thoughts to contribute to its improvement. Feel free to reach out if you have
-any questions or encounter issues. Happy coding! 🙌
+Built by [Dhiraj Sharma](https://sharmadhiraj.com/), a mobile developer now exploring AI. Let's connect on
+[LinkedIn](https://www.linkedin.com/in/dhiraj-sharma-84b7ba138/).
