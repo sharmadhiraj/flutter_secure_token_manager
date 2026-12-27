@@ -2,9 +2,17 @@
 
 Flutter package that keeps access and refresh tokens in secure storage and refreshes an expired access token once, however many requests are waiting for it. Works with dio, http or any other client.
 
-[Live demo](https://sharmadhiraj.github.io/flutter_secure_token_manager/)
+## How it works
+
+Requests that find the token expired wait for the same refresh, then all continue with the new token.
 
 ![Five requests with an expired token share one refresh and all continue with the new token](https://raw.githubusercontent.com/sharmadhiraj/flutter_secure_token_manager/main/screenshots/refresh_flow.png)
+
+## Demo
+
+The example app, running against a fake login server: the server rejects the token, five requests trigger one refresh, then the session is revoked.
+
+**[Try it in the browser](https://sharmadhiraj.github.io/flutter_secure_token_manager/)** or run [`example/`](https://github.com/sharmadhiraj/flutter_secure_token_manager/tree/main/example) on a phone.
 
 <img src="https://raw.githubusercontent.com/sharmadhiraj/flutter_secure_token_manager/main/screenshots/demo.gif" width="260" alt="Example app: five rejected requests, one token refresh, five successful responses">
 
