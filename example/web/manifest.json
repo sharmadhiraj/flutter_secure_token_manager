@@ -1,11 +1,11 @@
 {
-  "name": "example",
-  "short_name": "example",
+  "name": "Secure Token Manager",
+  "short_name": "Token Manager",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0175C2",
   "theme_color": "#0175C2",
-  "description": "Example project for Flutter Secure Token Manager",
+  "description": "Demo of flutter_secure_token_manager: five requests with an expired JWT share one token refresh, with tokens in secure storage. Flutter package for dio, http or any client.",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

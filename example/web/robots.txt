@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sharmadhiraj.github.io/flutter_secure_token_manager/sitemap.xml

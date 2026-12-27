@@ -1,61 +1,43 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <!--
-      If you are serving your web app in a path other than the root, change the
-      href value below to reflect the base path you are serving from.
+  <base href="$FLUTTER_BASE_HREF">
 
-      The path provided below has to start and end with a slash "/" in order for
-      it to work correctly.
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flutter token refresh demo: flutter_secure_token_manager</title>
+  <meta name="description" content="Demo of flutter_secure_token_manager: five requests with an expired JWT share one token refresh, with tokens in secure storage. Flutter package for dio, http or any client.">
+  <link rel="canonical" href="https://sharmadhiraj.github.io/flutter_secure_token_manager/">
 
-      For more details:
-      * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Flutter token refresh demo: flutter_secure_token_manager">
+  <meta property="og:description" content="Demo of flutter_secure_token_manager: five requests with an expired JWT share one token refresh, with tokens in secure storage. Flutter package for dio, http or any client.">
+  <meta property="og:url" content="https://sharmadhiraj.github.io/flutter_secure_token_manager/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/sharmadhiraj/flutter_secure_token_manager/main/screenshots/refresh_flow.png">
+  <meta name="twitter:card" content="summary_large_image">
 
-      This is a placeholder for base href that will be replaced by the value of
-      the `--base-href` argument provided to `flutter build`.
-    -->
-    <base href="$FLUTTER_BASE_HREF">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "name": "flutter_secure_token_manager",
+    "description": "Demo of flutter_secure_token_manager: five requests with an expired JWT share one token refresh, with tokens in secure storage. Flutter package for dio, http or any client.",
+    "programmingLanguage": "Dart",
+    "codeRepository": "https://github.com/sharmadhiraj/flutter_secure_token_manager",
+    "url": "https://sharmadhiraj.github.io/flutter_secure_token_manager/",
+    "sameAs": ["https://github.com/sharmadhiraj/flutter_secure_token_manager", "https://pub.dev/packages/flutter_secure_token_manager"]
+  }
+  </script>
 
-    <meta charset="UTF-8">
-    <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-    <meta content="Example project for Flutter Secure Token Manager" name="description">
-
-    <!-- iOS meta tags & icons -->
-    <meta content="yes" name="apple-mobile-web-app-capable">
-    <meta content="black" name="apple-mobile-web-app-status-bar-style">
-    <meta content="example" name="apple-mobile-web-app-title">
-    <link href="icons/Icon-192.png" rel="apple-touch-icon">
-
-    <!-- Favicon -->
-    <link href="favicon.png" rel="icon" type="image/png"/>
-
-    <title>example</title>
-    <link href="manifest.json" rel="manifest">
-
-    <script>
-    // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = null;
-
-    </script>
-    <!-- This script adds the flutter initialization JS code -->
-    <script defer src="flutter.js"></script>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Token Manager">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="manifest" href="manifest.json">
 </head>
 <body>
-<script>
-    window.addEventListener('load', function(ev) {
-      // Download main.dart.js
-      _flutter.loader.loadEntrypoint({
-        serviceWorker: {
-          serviceWorkerVersion: serviceWorkerVersion,
-        },
-        onEntrypointLoaded: function(engineInitializer) {
-          engineInitializer.initializeEngine().then(function(appRunner) {
-            appRunner.runApp();
-          });
-        }
-      });
-    });
-
-</script>
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

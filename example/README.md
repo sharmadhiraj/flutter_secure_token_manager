@@ -1,16 +1,16 @@
-# example
+# Example
 
-Example project for Flutter Secure Token Manager
+One screen that shows what `flutter_secure_token_manager` does. A fake login server is built in, so it runs offline on Android, iOS and web.
 
-## Getting Started
+```bash
+flutter run
+```
 
-This project is a starting point for a Flutter application.
+| Button | What you see |
+|---|---|
+| Log in | The token pair goes into secure storage and is still there after a restart |
+| Reject access token, then Send 5 requests | Five 401 responses, one refresh, five 200 responses |
+| Revoke session, then Send 5 requests | The refresh is rejected, the tokens are cleared, back to logged out |
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `lib/profile_api.dart`: a request that retries after a 401
+- `lib/fake_auth_server.dart`: replace it with your backend

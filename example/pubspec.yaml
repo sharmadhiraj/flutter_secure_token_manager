@@ -1,19 +1,27 @@
 name: example
-description: "Example project for Flutter Secure Token Manager"
-publish_to: 'none'
-version: 1.0.0+1
+description: "Example app for flutter_secure_token_manager with a built-in fake login server."
+publish_to: none
+version: 2.0.0+1
 
 environment:
-  sdk: '>=3.2.3 <4.0.0'
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
 dependencies:
   flutter:
     sdk: flutter
-  http: ^1.5.0
   flutter_secure_token_manager:
     path: ../
+  material_ui: ^1.14.0
+  url_launcher: ^6.3.2
 
 dev_dependencies:
   flutter_lints: ^6.0.0
+  flutter_secure_storage: ^11.2.0
+  flutter_test:
+    sdk: flutter
 
 flutter:
+  config:
+    enable-swift-package-manager: true
   uses-material-design: true
