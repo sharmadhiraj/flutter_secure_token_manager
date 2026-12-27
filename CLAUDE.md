@@ -17,7 +17,7 @@ dart format lib test example/lib example/test
 - `lib/src/token_storage.dart`: reads and writes the pair, one operation at a time
 - `lib/src/jwt.dart`: reads the `exp` claim
 - `example/`: one screen with a fake login server, also the web demo on GitHub Pages
-- `doc/`: dio and http recipes
+- `docs/`: dio and http recipes
 
 ## Rules
 

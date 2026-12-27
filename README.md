@@ -1,4 +1,4 @@
-# flutter_secure_token_manager
+# Flutter Secure Token Manager
 
 Flutter package that keeps access and refresh tokens in secure storage and refreshes an expired access token once, however many requests are waiting for it. Works with dio, http or any other client.
 
@@ -49,7 +49,7 @@ await tokenManager.clearToken();
 
 In `onTokenExpired`, throw `SessionExpiredException` when the server rejects the refresh token: the tokens are cleared and `onSessionExpired` is called. Any other error, such as no connection, keeps the tokens.
 
-Recipes that also retry after a 401: [dio](https://github.com/sharmadhiraj/flutter_secure_token_manager/blob/main/doc/dio.md), [http](https://github.com/sharmadhiraj/flutter_secure_token_manager/blob/main/doc/http.md).
+Recipes that also retry after a 401: [dio](https://github.com/sharmadhiraj/flutter_secure_token_manager/blob/main/docs/dio.md), [http](https://github.com/sharmadhiraj/flutter_secure_token_manager/blob/main/docs/http.md).
 
 ## API
 
